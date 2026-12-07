@@ -56,6 +56,8 @@ status)
   # Lift quiet, far-off voices before transcribing (7 Dec test: 178 -> 298 words on the same 10 min); the saved audio stays raw.
   ffmpeg -nostdin -loglevel error -i "$tmp/cut.wav" -af "highpass=f=80,afftdn=nf=-25,dynaudnorm=f=150:g=15:p=0.9:m=20" "$tmp/boost.wav"
   whisper-cli -m "$MODEL" --vad -vm "$VAD" -l "$lang" -otxt -of "$out-transcript" -f "$tmp/boost.wav" >/dev/null 2>&1
+  # The boost makes whisper loop on near-silence ("I'm going to go for it." x152 on 7 Dec): drop runs of 3+ identical lines
+  awk '{if($0==p){n++}else{if(n>0&&n<3)print p;p=$0;n=1}} END{if(n>0&&n<3)print p}' "$out-transcript.txt" >"$tmp/t" && mv "$tmp/t" "$out-transcript.txt"
   rm -rf "$tmp"
   [ -n "$peek" ] && cat "$out-transcript.txt" || echo "ear: saved $out.opus and $out-transcript.txt"
   ;;

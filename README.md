@@ -13,7 +13,7 @@ Can you pick me up from the airport on Friday at 6:40?
 My flight is GA408.
 ```
 
-It is a 60-line shell script around one ffmpeg command and whisper.cpp, plus an optional
+It is a 62-line shell script around one ffmpeg command and whisper.cpp, plus an optional
 112-line Swift menu-bar app. The write-up, with measurements, is at
 [snehankekre.com/posts/a-microphone-that-keeps-the-last-three-hours](https://snehankekre.com/posts/a-microphone-that-keeps-the-last-three-hours/).
 

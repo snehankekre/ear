@@ -5,6 +5,7 @@
 #   ear.sh peek <minutes> [lang]     print a transcript of the last N minutes, save nothing
 # `off` stops recording and deletes the buffer.
 set -eu
+PATH=/opt/homebrew/bin:$PATH # ffmpeg/whisper-cli from Homebrew even when the caller has no login PATH
 EAR_DIR=${EAR_DIR:-$HOME/.ear}
 DIR=$EAR_DIR/buffer SAVE=$EAR_DIR/saved PID=$EAR_DIR/buffer/ffmpeg.pid
 WRAP=36 # 36 x 5 min = 3 h; ffmpeg overwrites the oldest chunk itself
